@@ -27,7 +27,7 @@ run = client.actor("rel8ble/telegram-channel-scraper").call(run_input={
     "onlyPostsNewerThan": "30 days",  # stop paging once posts get older
     "includeChannelInfo": True,
 })
-items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+items = list(client.dataset(run.default_dataset_id).iterate_items())
 
 channels = {i["username"]: i for i in items if i["type"] == "channel"}
 posts = [i for i in items if i["type"] == "post"]

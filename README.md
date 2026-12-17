@@ -11,7 +11,7 @@ Every public channel has a web preview at `https://t.me/s/<channel>`. The actor 
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -26,7 +26,7 @@ run = client.actor("rel8ble/telegram-channel-scraper").call(run_input={
     # "searchQuery": "bitcoin",        # optional: Telegram's in-channel search
 })
 
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     if item["type"] == "post":
         print(item["date"], item["channel"], item["views"], item["reactionsTotal"], item["url"])
 ```
